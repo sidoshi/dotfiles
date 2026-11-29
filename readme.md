@@ -41,7 +41,7 @@
 
 ## macOS settings
 
-`mise run macos` writes the macOS settings with `defaults`: Dock, Finder, trackpad, screenshots, window tiling, Caps Lock as Escape, and the Spotlight shortcuts (off, because Sol uses cmd+space). It also turns on Touch ID for sudo, and asks for the password one time to do that. The task is `.config/mise/tasks/macos`. To add a setting, add a `defaults write` line there.
+`mise run macos` writes the macOS settings with `defaults`: Dock, Finder, trackpad, screenshots, window tiling, Caps Lock as Escape, and the Spotlight shortcuts (off, because Raycast uses cmd+space). It also turns on Touch ID for sudo, and asks for the password one time to do that. The task is `.config/mise/tasks/macos`. To add a setting, add a `defaults write` line there.
 
 Log out and log in again after the first run. The trackpad, Caps Lock and window tiling settings start only then.
 

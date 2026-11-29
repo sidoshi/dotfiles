@@ -36,7 +36,11 @@ defaults -currentHost write NSGlobalDomain com.apple.keyboard.modifiermapping.0-
     <key>HIDKeyboardModifierMappingDst</key><integer>30064771113</integer>
   </dict>'
 
-# The two Spotlight shortcuts are off because Sol uses cmd+space.
+# Raycast opens with cmd+space. 49 is the space key. Raycast reads this value
+# when it starts.
+defaults write com.raycast.macos raycastGlobalHotkey -string "Command-49"
+
+# The two Spotlight shortcuts are off because Raycast uses cmd+space.
 # 64 is "Show Spotlight search" (cmd+space) and 65 is "Show Finder search
 # window" (cmd+alt+space). In the parameters, 49 is the space key.
 defaults write com.apple.symbolichotkeys AppleSymbolicHotKeys -dict-add 64 \
