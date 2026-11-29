@@ -642,6 +642,9 @@ rex.bind("cmd+j", "jump_start")
 -- cmd+k: open a new floating pane, used as a quick terminal.
 rex.bind("cmd+k", "pane.new_floating")
 
+-- cmd+shift+k: clear the screen and scrollback, since cmd+k no longer does.
+rex.bind("cmd+shift+k", "com.superlogical.terminal.clear")
+
 local shells = { zsh = true, ["-zsh"] = true, bash = true, sh = true, fish = true }
 
 -- cmd+w: close the pane, but ask first when a program other than the shell runs in it.

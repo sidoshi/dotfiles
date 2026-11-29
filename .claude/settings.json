@@ -1,5 +1,4 @@
 {
-  "theme": "auto",
   "attribution": {
     "commit": "",
     "pr": ""
@@ -16,5 +15,7 @@
         ]
       }
     ]
-  }
+  },
+  "theme": "auto",
+  "switchModelsOnFlag": true
 }
