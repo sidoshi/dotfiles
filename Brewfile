@@ -1,3 +1,4 @@
+tap "crmne/tap"
 brew "cocoapods"
 brew "coreutils"
 brew "curl"
@@ -31,5 +32,6 @@ cask "openlogi"
 cask "podman-desktop"
 cask "raycast"
 cask "rectangle"
+cask "crmne/tap/spotifast", trusted: true
 cask "swiftformat-for-xcode"
 npm "corepack"
