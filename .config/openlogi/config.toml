@@ -107,8 +107,8 @@ button_spy = false
 sidetone = false
 
 [devices."serial:2404lz5212j8".bindings]
-DpiToggle = "ToggleSmartShift"
-MiddleClick = "ShowActionsRing"
+DpiToggle = "ShowActionsRing"
+MiddleClick = "MiddleClick"
 
 [devices."serial:2404lz5212j8".bindings.GestureButton]
 Up = "MissionControl"
