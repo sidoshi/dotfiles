@@ -60,8 +60,8 @@ rex.action({
 		end
 		local label = dir:match("([^/]+)$")
 		local agent = args.agent or "claude"
-		if agent ~= "claude" and agent ~= "pi" then
-			error("project: agent must be claude or pi", 0)
+		if agent ~= "claude" and agent ~= "codex" then
+			error("project: agent must be claude or codex", 0)
 		end
 
 		local list, err = rex.call("session.list")
@@ -78,7 +78,7 @@ rex.action({
 				rex.call("session.attach", { session_id = s.session_id })
 				local view = rex.session.view({ session_id = s.session_id })
 				for _, w in ipairs(view and view.windows or {}) do
-					if w.label == "pi" then
+					if w.label == "codex" then
 						rex.client.queue("session.select", { session_id = s.session_id, window_id = w.window_id })
 						return { session_id = s.session_id, created = false }
 					end
@@ -86,11 +86,11 @@ rex.action({
 
 				local w, werr = rex.session.new_window({
 					session_id = s.session_id,
-					window_label = "pi",
+					window_label = "codex",
 					focus = false,
 					layout = rex.layout.block({
 						flavor = "com.superlogical.terminal.shell",
-						options = { cwd = dir, initial_input = "pi\n" },
+						options = { cwd = dir, initial_input = "codex\n" },
 					}),
 				})
 				if werr ~= nil then
@@ -105,7 +105,7 @@ rex.action({
 			label = label,
 			initial_windows = {
 				-- One tab with only the agent. nvim and lazygit are added below as minimized floating panes.
-				-- The tab has the agent's name, so the search for a "pi" tab above still finds it.
+				-- The tab has the agent's name, so the search for a "codex" tab above still finds it.
 				{
 					window_label = agent,
 					layout = rex.layout.block({
@@ -290,10 +290,10 @@ local function project_picker(name, title, agent)
 end
 
 project_picker("pick_project", "Pick Project or Session…", "claude")
-project_picker("pick_project_pi", "Pick Project or Session with Pi…", "pi")
+project_picker("pick_project_codex", "Pick Project or Session with Codex…", "codex")
 
 rex.bind("cmd+p", "pick_project")
-rex.bind("cmd+alt+p", "pick_project_pi")
+rex.bind("cmd+alt+p", "pick_project_codex")
 
 -- cmd+alt+n and cmd+alt+g: show or hide the nvim or lazygit floating pane of the current tab.
 -- The pane is found by its label. If the tab has no such pane, the action makes one
