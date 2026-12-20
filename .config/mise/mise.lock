@@ -115,6 +115,16 @@ checksum_source = "mise-versions"
 url = "https://github.com/anthropics/claude-code/releases/download/v2.1.330/claude-darwin-arm64.tar.gz"
 url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/773030064"
 
+[[tools.codex]]
+version = "0.177.4"
+backend = "aqua:openai/codex"
+specifiers = ["latest"]
+
+[tools.codex."platforms.macos-arm64"]
+checksum = "sha256:3bde8796924a26ba7a424aca76c739634bad495517d605b712dbf0a1c565c32c"
+url = "https://github.com/openai/codex/releases/download/rust-v0.177.4/codex-package-aarch64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/openai/codex/releases/assets/871936030"
+
 [[tools.delta]]
 version = "0.20.1"
 backend = "aqua:dandavison/delta"
